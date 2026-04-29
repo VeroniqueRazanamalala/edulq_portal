@@ -1,0 +1,153 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ──────────────────────────────────────────
+// Enums
+// ──────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  GESTIONNAIRE
+  LECTEUR
+}
+
+enum ContractType {
+  CDD
+  CDI
+}
+
+enum ContractStatus {
+  BROUILLON
+  VALIDE
+  SIGNE
+}
+
+enum DiplomaLevel {
+  CAP_BEP       // Niveau 3
+  BAC           // Niveau 4
+  BAC_PLUS_2    // Niveau 5
+  BAC_PLUS_3    // Niveau 6
+  BAC_PLUS_5    // Niveau 7
+  BAC_PLUS_8    // Niveau 8
+}
+
+// ──────────────────────────────────────────
+// Models
+// ──────────────────────────────────────────
+
+model Tenant {
+  id                        String   @id @default(uuid())
+  raisonSociale             String
+  siret                     String   @unique @db.Char(14)
+  numeroDeclarationActivite String   @unique
+  adresseRue                String
+  adresseCodePostal         String   @db.Char(5)
+  adresseVille              String
+  identifiantInterne        String   @unique
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+
+  users       User[]
+  apprentices Apprentice[]
+  companies   Company[]
+  contracts   Contract[]
+
+  @@map("tenants")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(GESTIONNAIRE)
+  tenantId     String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@map("users")
+}
+
+model Apprentice {
+  id                   String       @id @default(uuid())
+  civilite             String       // M., Mme
+  nom                  String
+  prenom               String
+  dateNaissance        DateTime     @db.Date
+  nir                  String?      @db.Char(15) // NIR optionnel
+  adresseRue           String
+  adresseCodePostal    String       @db.Char(5)
+  adresseVille         String
+  niveauDiplomePrepare DiplomaLevel
+  tenantId             String
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contracts Contract[]
+
+  @@index([tenantId])
+  @@map("apprentices")
+}
+
+model Company {
+  id                   String   @id @default(uuid())
+  raisonSociale        String
+  siret                String   @unique @db.Char(14)
+  codeNaf              String
+  conventionCollective String
+  effectif             Int
+  opcoRattachement     String
+  adresseRue           String
+  adresseCodePostal    String   @db.Char(5)
+  adresseVille         String
+  tenantId             String
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  tenant    Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  contracts Contract[]
+
+  @@index([tenantId])
+  @@map("companies")
+}
+
+model Contract {
+  id                        String         @id @default(uuid())
+  apprenticeId              String
+  companyId                 String
+  dateDebut                 DateTime       @db.Date
+  dateFin                   DateTime       @db.Date
+  dureeHebdomadaire         Decimal        @db.Decimal(4, 2) // ex: 35.00h
+  type                      ContractType
+  nombreAnneesExecution     Int
+  remunerationBruteMensuelle Decimal       @db.Decimal(10, 2)
+  statut                    ContractStatus @default(BROUILLON)
+  tenantId                  String
+  createdAt                 DateTime       @default(now())
+  updatedAt                 DateTime       @updatedAt
+
+  apprentice Apprentice @relation(fields: [apprenticeId], references: [id], onDelete: Restrict)
+  company    Company    @relation(fields: [companyId], references: [id], onDelete: Restrict)
+  tenant     Tenant     @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@index([tenantId])
+  @@index([apprenticeId])
+  @@index([companyId])
+  @@map("contracts")
+}
