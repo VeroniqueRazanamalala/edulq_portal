@@ -69,12 +69,12 @@ export default function CreateContractPage() {
   }
 
   return (
-    <Box maxWidth="md">
+    <Box sx={{ maxWidth: 'md' }}>
       <Typography variant="h4" className="mb-6 text-slate-900 font-bold">Nouveau Contrat</Typography>
       <Paper className="p-8 rounded-2xl shadow-sm border border-slate-100">
         <form onSubmit={handleSubmit}>
           <Grid container spacing={3}>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 select
                 fullWidth
@@ -93,7 +93,7 @@ export default function CreateContractPage() {
                 )}
               </TextField>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 select
                 fullWidth
@@ -112,29 +112,29 @@ export default function CreateContractPage() {
                 )}
               </TextField>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Date de début"
                 type="date"
-                InputLabelProps={{ shrink: true }}
+                slotProps={{ inputLabel: { shrink: true } }}
                 value={formData.dateDebut}
                 onChange={(e) => setFormData({ ...formData, dateDebut: e.target.value })}
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Date de fin"
                 type="date"
-                InputLabelProps={{ shrink: true }}
+                slotProps={{ inputLabel: { shrink: true } }}
                 value={formData.dateFin}
                 onChange={(e) => setFormData({ ...formData, dateFin: e.target.value })}
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Durée Hebdomadaire (h)"
@@ -144,7 +144,7 @@ export default function CreateContractPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 select
                 fullWidth
@@ -157,7 +157,7 @@ export default function CreateContractPage() {
                 <MenuItem value="PROFESSIONNALISATION">Professionnalisation</MenuItem>
               </TextField>
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Nombre d'années d'exécution"
@@ -167,7 +167,7 @@ export default function CreateContractPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Rémunération Brute Mensuelle (€)"
@@ -177,7 +177,7 @@ export default function CreateContractPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} className="flex justify-end space-x-4 pt-4">
+            <Grid size={12} className="flex justify-end space-x-4 pt-4">
               <Button onClick={() => navigate('/contracts')} className="text-slate-500">Annuler</Button>
               <Button type="submit" variant="contained" className="px-8 shadow-indigo-100">
                 Créer le contrat

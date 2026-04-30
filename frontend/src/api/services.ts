@@ -1,8 +1,8 @@
 import client from './client';
-import type { Apprentice, Company, Contract, AuthResponse } from '../types';
+import type { Apprentice, Company, Contract, AuthResponse, ApiResponse } from '../types';
 
 export const authService = {
-  login: (credentials: any) => client.post<AuthResponse>('/auth/login', credentials),
+  login: (credentials: any) => client.post<ApiResponse<AuthResponse>>('/auth/login', credentials),
 };
 
 export const apprenticeService = {
@@ -21,4 +21,16 @@ export const contractService = {
   create: (data: Partial<Contract>) => client.post<Contract>('/contracts', data),
   validate: (id: string) => client.post(`/contracts/${id}/validate`),
   getPdfUrl: (id: string) => `${client.defaults.baseURL}/contracts/${id}/pdf`,
+  downloadPdf: async (id: string, filename: string) => {
+    const response = await client.get(`/contracts/${id}/pdf`, {
+      responseType: 'blob',
+    });
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  },
 };

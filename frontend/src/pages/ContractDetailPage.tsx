@@ -40,9 +40,13 @@ export default function ContractDetailPage() {
     }
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     if (id) {
-      window.open(contractService.getPdfUrl(id), '_blank');
+      try {
+        await contractService.downloadPdf(id, `contrat-${id}.pdf`);
+      } catch (error) {
+        console.error('Erreur lors du téléchargement du PDF:', error);
+      }
     }
   };
 
@@ -115,7 +119,7 @@ export default function ContractDetailPage() {
         <Divider className="my-8" />
 
         <Grid container spacing={6}>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" className="text-slate-900 font-bold mb-4 flex items-center gap-2">
               <span className="w-1.5 h-6 bg-indigo-600 rounded-full" />
               Détails temporels
@@ -140,7 +144,7 @@ export default function ContractDetailPage() {
             </div>
           </Grid>
 
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography variant="h6" className="text-slate-900 font-bold mb-4 flex items-center gap-2">
               <span className="w-1.5 h-6 bg-emerald-500 rounded-full" />
               Conditions financières
@@ -155,7 +159,7 @@ export default function ContractDetailPage() {
             </div>
           </Grid>
           
-          <Grid item xs={12}>
+          <Grid size={12}>
             <Typography variant="h6" className="text-slate-900 font-bold mb-4">Relations</Typography>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                <Paper className="p-4 bg-slate-50/50 shadow-none border border-slate-100 flex justify-between items-center">

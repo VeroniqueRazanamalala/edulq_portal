@@ -36,8 +36,8 @@ export default function ApprenticeListPage() {
             Gérez vos apprentis et leurs informations de contact.
           </Typography>
         </div>
-        <Button 
-          variant="contained" 
+        <Button
+          variant="contained"
           startIcon={<AddIcon />}
           onClick={() => navigate('/apprentices/new')}
           className="rounded-xl shadow-indigo-100"
@@ -53,7 +53,7 @@ export default function ApprenticeListPage() {
               <TableCell>Apprenti</TableCell>
               <TableCell>Ville</TableCell>
               <TableCell>Diplôme</TableCell>
-              <TableCell align="right">Actions</TableCell>
+
             </TableRow>
           </TableHead>
           <TableBody>
@@ -77,18 +77,6 @@ export default function ApprenticeListPage() {
                 <TableCell className="text-slate-600 font-medium">{apprentice.adresseVille}</TableCell>
                 <TableCell className="text-slate-600 italic">{apprentice.niveauDiplomePrepare}</TableCell>
                 <TableCell align="right">
-                  <div className="flex justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Tooltip title="Modifier">
-                      <IconButton size="small" className="text-slate-400 hover:text-indigo-600">
-                        <EditIcon className="w-4 h-4" />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="Supprimer">
-                      <IconButton size="small" className="text-slate-400 hover:text-rose-600">
-                        <DeleteIcon className="w-4 h-4" />
-                      </IconButton>
-                    </Tooltip>
-                  </div>
                 </TableCell>
               </TableRow>
             ))}
@@ -105,8 +93,8 @@ export default function ApprenticeListPage() {
                     <Typography variant="body2" className="text-slate-400 mb-6">
                       Commencez par ajouter votre premier apprenti.
                     </Typography>
-                    <Button 
-                      variant="outlined" 
+                    <Button
+                      variant="outlined"
                       onClick={() => navigate('/apprentices/new')}
                     >
                       Ajouter un apprenti

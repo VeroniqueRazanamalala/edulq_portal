@@ -20,8 +20,12 @@ export default function ContractListPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const handleDownloadPdf = (id: string) => {
-    window.open(contractService.getPdfUrl(id), '_blank');
+  const handleDownloadPdf = async (id: string) => {
+    try {
+      await contractService.downloadPdf(id, `contrat-${id}.pdf`);
+    } catch (error) {
+      console.error('Erreur lors du téléchargement du PDF:', error);
+    }
   };
 
   if (loading) return (
@@ -39,8 +43,8 @@ export default function ContractListPage() {
             Suivez et gérez tous vos contrats d'apprentissage.
           </Typography>
         </div>
-        <Button 
-          variant="contained" 
+        <Button
+          variant="contained"
           startIcon={<AddIcon />}
           onClick={() => navigate('/contracts/new')}
           className="rounded-xl shadow-indigo-100"
@@ -82,18 +86,18 @@ export default function ContractListPage() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <Chip 
-                    label={contract.statut} 
+                  <Chip
+                    label={contract.statut}
                     size="small"
-                    color={contract.statut === 'VALIDE' ? 'success' : 'warning'} 
+                    color={contract.statut === 'VALIDE' ? 'success' : 'warning'}
                     className="font-bold rounded-lg"
                   />
                 </TableCell>
                 <TableCell align="right">
                   <div className="flex justify-end space-x-1">
                     <Tooltip title="Voir les détails">
-                      <IconButton 
-                        size="small" 
+                      <IconButton
+                        size="small"
                         onClick={() => navigate(`/contracts/${contract.id}`)}
                         className="text-indigo-600 hover:bg-indigo-50"
                       >
@@ -101,8 +105,8 @@ export default function ContractListPage() {
                       </IconButton>
                     </Tooltip>
                     <Tooltip title="Télécharger PDF">
-                      <IconButton 
-                        size="small" 
+                      <IconButton
+                        size="small"
                         onClick={() => handleDownloadPdf(contract.id)}
                         className="text-slate-400 hover:text-slate-600"
                       >
@@ -126,8 +130,8 @@ export default function ContractListPage() {
                     <Typography variant="body2" className="text-slate-400 mb-6">
                       Commencez par créer votre premier contrat d'apprentissage.
                     </Typography>
-                    <Button 
-                      variant="outlined" 
+                    <Button
+                      variant="outlined"
                       onClick={() => navigate('/contracts/new')}
                     >
                       Créer un contrat

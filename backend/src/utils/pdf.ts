@@ -126,16 +126,27 @@ export function generateContractPdf(data: ContractPdfData, res: Response) {
   );
   doc.text(`Statut : ${data.contract.statut}`);
 
-  doc.moveDown(3);
-
   // ── Signatures ──
-  doc.fontSize(12).font("Helvetica-Bold").text("Signatures");
+  doc.fontSize(12).font("Helvetica-Bold").fillColor("black").text("Signatures");
   doc.moveDown();
   doc.fontSize(10).font("Helvetica");
 
   const y = doc.y;
   doc.text("L'employeur :", 50, y);
   doc.text("L'apprenti(e) :", 300, y);
+
+  // ── Footer ──
+  const bottom = doc.page.height - 40;
+  doc
+    .fontSize(8)
+    .font("Helvetica")
+    .fillColor("gray")
+    .text(
+      `Document généré par ${data.tenant.raisonSociale} (SIRET: ${data.tenant.siret}) le ${new Date().toLocaleDateString("fr-FR")} - Plateforme Edulq`,
+      50,
+      bottom,
+      { align: "center", width: doc.page.width - 100 }
+    );
 
   doc.end();
 }

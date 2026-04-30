@@ -31,12 +31,12 @@ export default function CreateCompanyPage() {
   };
 
   return (
-    <Box maxWidth="md">
+    <Box sx={{ maxWidth: 'md' }}>
       <Typography variant="h4" className="mb-6 text-slate-900 font-bold">Nouvelle Entreprise</Typography>
       <Paper className="p-8 rounded-2xl shadow-sm border border-slate-100">
         <form onSubmit={handleSubmit}>
           <Grid container spacing={3}>
-            <Grid item xs={12} sm={8}>
+            <Grid size={{ xs: 12, sm: 8 }}>
               <TextField
                 fullWidth
                 label="Raison Sociale"
@@ -45,17 +45,17 @@ export default function CreateCompanyPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <TextField
                 fullWidth
                 label="SIRET"
                 value={formData.siret}
                 onChange={(e) => setFormData({ ...formData, siret: e.target.value })}
                 required
-                inputProps={{ maxLength: 14 }}
+                slotProps={{ htmlInput: { maxLength: 14 } }}
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Code NAF"
@@ -64,7 +64,7 @@ export default function CreateCompanyPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Convention Collective"
@@ -73,7 +73,7 @@ export default function CreateCompanyPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Effectif"
@@ -83,7 +83,7 @@ export default function CreateCompanyPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={6}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="OPCO de Rattachement"
@@ -92,7 +92,7 @@ export default function CreateCompanyPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12}>
+            <Grid size={12}>
               <TextField
                 fullWidth
                 label="Rue"
@@ -101,17 +101,17 @@ export default function CreateCompanyPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} sm={4}>
+            <Grid size={{ xs: 12, sm: 4 }}>
               <TextField
                 fullWidth
                 label="Code Postal"
                 value={formData.adresseCodePostal}
                 onChange={(e) => setFormData({ ...formData, adresseCodePostal: e.target.value })}
                 required
-                inputProps={{ maxLength: 5 }}
+                slotProps={{ htmlInput: { maxLength: 5 } }}
               />
             </Grid>
-            <Grid item xs={12} sm={8}>
+            <Grid size={{ xs: 12, sm: 8 }}>
               <TextField
                 fullWidth
                 label="Ville"
@@ -120,7 +120,7 @@ export default function CreateCompanyPage() {
                 required
               />
             </Grid>
-            <Grid item xs={12} className="flex justify-end space-x-4 pt-4">
+            <Grid size={12} className="flex justify-end space-x-4 pt-4">
               <Button onClick={() => navigate('/companies')} className="text-slate-500">Annuler</Button>
               <Button type="submit" variant="contained" className="px-8 shadow-indigo-100">
                 Créer l'entreprise

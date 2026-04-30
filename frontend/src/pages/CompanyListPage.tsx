@@ -35,8 +35,8 @@ export default function CompanyListPage() {
             Gérez les entreprises d'accueil et leurs informations.
           </Typography>
         </div>
-        <Button 
-          variant="contained" 
+        <Button
+          variant="contained"
           startIcon={<AddIcon />}
           onClick={() => navigate('/companies/new')}
           className="rounded-xl shadow-indigo-100"
@@ -53,7 +53,7 @@ export default function CompanyListPage() {
               <TableCell>SIRET</TableCell>
               <TableCell>Ville</TableCell>
               <TableCell>Effectif</TableCell>
-              <TableCell align="right">Actions</TableCell>
+
             </TableRow>
           </TableHead>
           <TableBody>
@@ -77,20 +77,6 @@ export default function CompanyListPage() {
                 <TableCell className="text-slate-600 font-mono text-sm">{company.siret}</TableCell>
                 <TableCell className="text-slate-600 font-medium">{company.adresseVille}</TableCell>
                 <TableCell className="text-slate-600">{company.effectif} sal.</TableCell>
-                <TableCell align="right">
-                  <div className="flex justify-end space-x-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <Tooltip title="Modifier">
-                      <IconButton size="small" className="text-slate-400 hover:text-indigo-600">
-                        <EditIcon className="w-4 h-4" />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="Supprimer">
-                      <IconButton size="small" className="text-slate-400 hover:text-rose-600">
-                        <DeleteIcon className="w-4 h-4" />
-                      </IconButton>
-                    </Tooltip>
-                  </div>
-                </TableCell>
               </TableRow>
             ))}
             {companies.length === 0 && (
@@ -106,8 +92,8 @@ export default function CompanyListPage() {
                     <Typography variant="body2" className="text-slate-400 mb-6">
                       Commencez par ajouter votre première entreprise partenaire.
                     </Typography>
-                    <Button 
-                      variant="outlined" 
+                    <Button
+                      variant="outlined"
                       onClick={() => navigate('/companies/new')}
                     >
                       Ajouter une entreprise
