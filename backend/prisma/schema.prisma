@@ -88,12 +88,16 @@ model Apprentice {
   civilite             String       // M., Mme
   nom                  String
   prenom               String
+  sexe                 String       // M, F
   dateNaissance        DateTime     @db.Date
+  lieuNaissance        String
+  nationalite          String
   nir                  String?      @db.Char(15) // NIR optionnel
   adresseRue           String
   adresseCodePostal    String       @db.Char(5)
   adresseVille         String
   niveauDiplomePrepare DiplomaLevel
+  derniereClasseSuivie String
   tenantId             String
   createdAt            DateTime     @default(now())
   updatedAt            DateTime     @updatedAt
@@ -134,6 +138,7 @@ model Contract {
   dateDebut                 DateTime       @db.Date
   dateFin                   DateTime       @db.Date
   dureeHebdomadaire         Decimal        @db.Decimal(4, 2) // ex: 35.00h
+  dureeFormationHeures      Int            // Heures totales de formation
   type                      ContractType
   nombreAnneesExecution     Int
   remunerationBruteMensuelle Decimal       @db.Decimal(10, 2)

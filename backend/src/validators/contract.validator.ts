@@ -9,6 +9,10 @@ export const createContractSchema = z.object({
     .number()
     .positive("La durée hebdomadaire doit être positive")
     .max(48, "La durée hebdomadaire ne peut excéder 48h"),
+  dureeFormationHeures: z
+    .number()
+    .int()
+    .positive("La durée de formation doit être positive"),
   type: z.enum(["CDD", "CDI"]),
   nombreAnneesExecution: z
     .number()

@@ -13,9 +13,7 @@ export default function ApprenticeListPage() {
   useEffect(() => {
     apprenticeService.list()
       .then(res => {
-        // Handle both raw array and wrapped ApiResponse
-        const data = Array.isArray(res.data) ? res.data : (res.data as any).data;
-        setApprentices(data || []);
+        setApprentices(res.data.data || []);
       })
       .catch(err => console.error(err))
       .finally(() => setLoading(false));
@@ -51,9 +49,9 @@ export default function ApprenticeListPage() {
           <TableHead>
             <TableRow>
               <TableCell>Apprenti</TableCell>
-              <TableCell>Ville</TableCell>
+              <TableCell>Sexe</TableCell>
+              <TableCell>Classe</TableCell>
               <TableCell>Diplôme</TableCell>
-
             </TableRow>
           </TableHead>
           <TableBody>
@@ -74,10 +72,9 @@ export default function ApprenticeListPage() {
                     </div>
                   </div>
                 </TableCell>
-                <TableCell className="text-slate-600 font-medium">{apprentice.adresseVille}</TableCell>
+                <TableCell className="text-slate-600 font-medium">{apprentice.sexe}</TableCell>
+                <TableCell className="text-slate-600 font-medium">{apprentice.derniereClasseSuivie}</TableCell>
                 <TableCell className="text-slate-600 italic">{apprentice.niveauDiplomePrepare}</TableCell>
-                <TableCell align="right">
-                </TableCell>
               </TableRow>
             ))}
             {apprentices.length === 0 && (

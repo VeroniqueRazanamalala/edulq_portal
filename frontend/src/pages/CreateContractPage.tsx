@@ -11,7 +11,8 @@ export default function CreateContractPage() {
     dateDebut: '',
     dateFin: '',
     dureeHebdomadaire: 35,
-    type: 'APPRENTISSAGE' as ContractType,
+    dureeFormationHeures: 0,
+    type: 'CDD' as ContractType,
     nombreAnneesExecution: 1,
     remunerationBruteMensuelle: 0,
   });
@@ -50,6 +51,7 @@ export default function CreateContractPage() {
       const res = await contractService.create({
         ...formData,
         dureeHebdomadaire: Number(formData.dureeHebdomadaire),
+        dureeFormationHeures: Number(formData.dureeFormationHeures),
         nombreAnneesExecution: Number(formData.nombreAnneesExecution),
         remunerationBruteMensuelle: Number(formData.remunerationBruteMensuelle),
       });
@@ -137,10 +139,20 @@ export default function CreateContractPage() {
             <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
-                label="Durée Hebdomadaire (h)"
+                label="Durée hebdomadaire (h)"
                 type="number"
                 value={formData.dureeHebdomadaire}
                 onChange={(e) => setFormData({ ...formData, dureeHebdomadaire: parseFloat(e.target.value) || 0 })}
+                required
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <TextField
+                fullWidth
+                label="Durée totale formation (h)"
+                type="number"
+                value={formData.dureeFormationHeures}
+                onChange={(e) => setFormData({ ...formData, dureeFormationHeures: parseInt(e.target.value) || 0 })}
                 required
               />
             </Grid>
@@ -153,8 +165,8 @@ export default function CreateContractPage() {
                 onChange={(e) => setFormData({ ...formData, type: e.target.value as ContractType })}
                 required
               >
-                <MenuItem value="APPRENTISSAGE">Apprentissage</MenuItem>
-                <MenuItem value="PROFESSIONNALISATION">Professionnalisation</MenuItem>
+                <MenuItem value="CDD">CDD (Durée limitée)</MenuItem>
+                <MenuItem value="CDI">CDI (Durée indéterminée)</MenuItem>
               </TextField>
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>

@@ -13,8 +13,7 @@ export default function CompanyListPage() {
   useEffect(() => {
     companyService.list()
       .then(res => {
-        const data = Array.isArray(res.data) ? res.data : (res.data as any).data;
-        setCompanies(data || []);
+        setCompanies(res.data.data || []);
       })
       .catch(err => console.error(err))
       .finally(() => setLoading(false));
@@ -51,6 +50,8 @@ export default function CompanyListPage() {
             <TableRow>
               <TableCell>Entreprise</TableCell>
               <TableCell>SIRET</TableCell>
+              <TableCell>NAF</TableCell>
+              <TableCell>OPCO</TableCell>
               <TableCell>Ville</TableCell>
               <TableCell>Effectif</TableCell>
 
@@ -75,6 +76,8 @@ export default function CompanyListPage() {
                   </div>
                 </TableCell>
                 <TableCell className="text-slate-600 font-mono text-sm">{company.siret}</TableCell>
+                <TableCell className="text-slate-500 text-sm">{company.codeNaf}</TableCell>
+                <TableCell className="text-slate-500 text-sm">{company.opcoRattachement}</TableCell>
                 <TableCell className="text-slate-600 font-medium">{company.adresseVille}</TableCell>
                 <TableCell className="text-slate-600">{company.effectif} sal.</TableCell>
               </TableRow>

@@ -13,8 +13,7 @@ export default function ContractListPage() {
   useEffect(() => {
     contractService.list()
       .then(res => {
-        const data = Array.isArray(res.data) ? res.data : (res.data as any).data;
-        setContracts(data || []);
+        setContracts(res.data.data || []);
       })
       .catch(err => console.error(err))
       .finally(() => setLoading(false));
@@ -59,7 +58,9 @@ export default function ContractListPage() {
             <TableRow>
               <TableCell>Apprenti</TableCell>
               <TableCell>Entreprise</TableCell>
+              <TableCell>Type</TableCell>
               <TableCell>Période</TableCell>
+              <TableCell>Rémunération</TableCell>
               <TableCell>Statut</TableCell>
               <TableCell align="right">Actions</TableCell>
             </TableRow>
@@ -81,9 +82,15 @@ export default function ContractListPage() {
                   </Typography>
                 </TableCell>
                 <TableCell>
-                  <div className="text-sm">
+                  <Chip label={contract.type} size="small" variant="outlined" className="font-semibold" />
+                </TableCell>
+                <TableCell>
+                  <div className="text-sm text-slate-600">
                     {new Date(contract.dateDebut).toLocaleDateString()} - {new Date(contract.dateFin).toLocaleDateString()}
                   </div>
+                </TableCell>
+                <TableCell className="font-medium text-slate-700">
+                  {contract.remunerationBruteMensuelle} €
                 </TableCell>
                 <TableCell>
                   <Chip

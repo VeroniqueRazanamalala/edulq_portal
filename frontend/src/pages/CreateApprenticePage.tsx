@@ -9,12 +9,16 @@ export default function CreateApprenticePage() {
     civilite: 'M.',
     nom: '',
     prenom: '',
+    sexe: 'M',
     dateNaissance: '',
+    lieuNaissance: '',
+    nationalite: 'Française',
     nir: '',
     adresseRue: '',
     adresseCodePostal: '',
     adresseVille: '',
     niveauDiplomePrepare: 'BAC' as DiplomaLevel,
+    derniereClasseSuivie: '',
   });
   const navigate = useNavigate();
 
@@ -41,22 +45,37 @@ export default function CreateApprenticePage() {
                 label="Civilité"
                 value={formData.civilite}
                 onChange={(e) => setFormData({ ...formData, civilite: e.target.value })}
+                slotProps={{ select: { native: true } }}
                 required
               >
-                <MenuItem value="M.">M.</MenuItem>
-                <MenuItem value="Mme">Mme</MenuItem>
+                <option value="M.">M.</option>
+                <option value="Mme">Mme</option>
+              </TextField>
+            </Grid>
+            <Grid size={{ xs: 12, sm: 4 }}>
+              <TextField
+                select
+                fullWidth
+                label="Sexe"
+                value={formData.sexe}
+                onChange={(e) => setFormData({ ...formData, sexe: e.target.value })}
+                slotProps={{ select: { native: true } }}
+                required
+              >
+                <option value="M">Masculin</option>
+                <option value="F">Féminin</option>
               </TextField>
             </Grid>
             <Grid size={{ xs: 12, sm: 4 }}>
               <TextField
                 fullWidth
-                label="Prénom"
-                value={formData.prenom}
-                onChange={(e) => setFormData({ ...formData, prenom: e.target.value })}
+                label="Nationalité"
+                value={formData.nationalite}
+                onChange={(e) => setFormData({ ...formData, nationalite: e.target.value })}
                 required
               />
             </Grid>
-            <Grid size={{ xs: 12, sm: 4 }}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
                 label="Nom"
@@ -68,11 +87,29 @@ export default function CreateApprenticePage() {
             <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 fullWidth
+                label="Prénom"
+                value={formData.prenom}
+                onChange={(e) => setFormData({ ...formData, prenom: e.target.value })}
+                required
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <TextField
+                fullWidth
                 label="Date de Naissance"
                 type="date"
                 slotProps={{ inputLabel: { shrink: true } }}
                 value={formData.dateNaissance}
                 onChange={(e) => setFormData({ ...formData, dateNaissance: e.target.value })}
+                required
+              />
+            </Grid>
+            <Grid size={{ xs: 12, sm: 6 }}>
+              <TextField
+                fullWidth
+                label="Lieu de Naissance"
+                value={formData.lieuNaissance}
+                onChange={(e) => setFormData({ ...formData, lieuNaissance: e.target.value })}
                 required
               />
             </Grid>
@@ -124,10 +161,20 @@ export default function CreateApprenticePage() {
               >
                 <MenuItem value="CAP_BEP">CAP/BEP</MenuItem>
                 <MenuItem value="BAC">BAC</MenuItem>
-                <MenuItem value="BTS_DUT">BTS/DUT</MenuItem>
-                <MenuItem value="LICENCE">LICENCE</MenuItem>
-                <MenuItem value="MASTER_DOCTORAT">MASTER/DOCTORAT</MenuItem>
+                <MenuItem value="BAC_PLUS_2">BAC+2 (BTS, DUT...)</MenuItem>
+                <MenuItem value="BAC_PLUS_3">BAC+3 (Licence...)</MenuItem>
+                <MenuItem value="BAC_PLUS_5">BAC+5 (Master...)</MenuItem>
+                <MenuItem value="BAC_PLUS_8">BAC+8 (Doctorat...)</MenuItem>
               </TextField>
+            </Grid>
+            <Grid size={12}>
+              <TextField
+                fullWidth
+                label="Dernière classe suivie"
+                value={formData.derniereClasseSuivie}
+                onChange={(e) => setFormData({ ...formData, derniereClasseSuivie: e.target.value })}
+                required
+              />
             </Grid>
             <Grid size={12} className="flex justify-end space-x-4 pt-4">
               <Button onClick={() => navigate('/apprentices')}>Annuler</Button>

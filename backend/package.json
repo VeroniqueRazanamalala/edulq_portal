@@ -2,7 +2,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "start": "node --import tsx src/server.ts"
+    "start": "node --import tsx src/server.ts",
+    "test": "node --import tsx --test src/tests/*.test.ts"
   },
   "dependencies": {
     "@prisma/adapter-mariadb": "^7.8.0",

@@ -1,5 +1,6 @@
 import { prisma } from "../config/database.js";
 import { AppError } from "../utils/AppError.js";
+import { calculateAge, calculateApprenticeSalary } from "../utils/salary.js";
 import type { CreateContractInput } from "../validators/contract.validator.js";
 
 export class ContractService {
@@ -20,10 +21,31 @@ export class ContractService {
       throw new AppError("Entreprise introuvable", 404);
     }
 
+    // --- Business Validations (Annexe B) ---
+    const dateDebut = new Date(input.dateDebut);
+    const ageAtStart = calculateAge(new Date(apprentice.dateNaissance), dateDebut);
+
+    // Cas n°3 : Hors limites (> 30 ans)
+    if (ageAtStart >= 30) {
+      throw new AppError(
+        `L'âge maximal pour l'apprentissage est de 29 ans révolus (30 ans moins un jour). L'apprenti a ${ageAtStart} ans. Exceptions possibles : travailleur handicapé (RQTH), sportif de haut niveau, ou projet de création d'entreprise.`,
+        400
+      );
+    }
+
+    // Cas n°1 : Salaire minimum légal
+    const salaryInfo = calculateApprenticeSalary(ageAtStart, input.nombreAnneesExecution);
+    if (input.remunerationBruteMensuelle < salaryInfo.minSalary) {
+      throw new AppError(
+        `Rémunération insuffisante. Le minimum légal pour un apprenti de ${ageAtStart} ans en année ${input.nombreAnneesExecution} est de ${salaryInfo.percentage}% du SMIC, soit ${salaryInfo.minSalary} €.`,
+        400
+      );
+    }
+
     return prisma.contract.create({
       data: {
         ...input,
-        dateDebut: new Date(input.dateDebut),
+        dateDebut,
         dateFin: new Date(input.dateFin),
         tenantId,
       },

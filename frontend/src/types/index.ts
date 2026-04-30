@@ -3,11 +3,12 @@ export type Role = 'GESTIONNAIRE' | 'ADMIN';
 export type DiplomaLevel = 
   | 'CAP_BEP' 
   | 'BAC' 
-  | 'BTS_DUT' 
-  | 'LICENCE' 
-  | 'MASTER_DOCTORAT';
+  | 'BAC_PLUS_2' 
+  | 'BAC_PLUS_3' 
+  | 'BAC_PLUS_5' 
+  | 'BAC_PLUS_8';
 
-export type ContractType = 'APPRENTISSAGE' | 'PROFESSIONNALISATION';
+export type ContractType = 'CDD' | 'CDI';
 
 export type ContractStatus = 'BROUILLON' | 'VALIDE' | 'ANNULE';
 
@@ -38,12 +39,16 @@ export interface Apprentice {
   civilite: string;
   nom: string;
   prenom: string;
+  sexe: string;
   dateNaissance: string;
+  lieuNaissance: string;
+  nationalite: string;
   nir?: string;
   adresseRue: string;
   adresseCodePostal: string;
   adresseVille: string;
   niveauDiplomePrepare: DiplomaLevel;
+  derniereClasseSuivie: string;
   tenantId: string;
   createdAt: string;
   updatedAt: string;
@@ -72,6 +77,7 @@ export interface Contract {
   dateDebut: string;
   dateFin: string;
   dureeHebdomadaire: number;
+  dureeFormationHeures: number;
   type: ContractType;
   nombreAnneesExecution: number;
   remunerationBruteMensuelle: number;

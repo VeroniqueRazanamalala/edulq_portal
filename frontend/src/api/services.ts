@@ -6,20 +6,20 @@ export const authService = {
 };
 
 export const apprenticeService = {
-  list: () => client.get<Apprentice[]>('/apprentices'),
-  create: (data: Partial<Apprentice>) => client.post<Apprentice>('/apprentices', data),
+  list: () => client.get<ApiResponse<Apprentice[]>>('/apprentices'),
+  create: (data: Partial<Apprentice>) => client.post<ApiResponse<Apprentice>>('/apprentices', data),
 };
 
 export const companyService = {
-  create: (data: Partial<Company>) => client.post<Company>('/companies', data),
-  list: () => client.get<Company[]>('/companies'),
+  list: () => client.get<ApiResponse<Company[]>>('/companies'),
+  create: (data: Partial<Company>) => client.post<ApiResponse<Company>>('/companies', data),
 };
 
 export const contractService = {
-  list: () => client.get<Contract[]>('/contracts'),
-  get: (id: string) => client.get<Contract>(`/contracts/${id}`),
-  create: (data: Partial<Contract>) => client.post<Contract>('/contracts', data),
-  validate: (id: string) => client.post(`/contracts/${id}/validate`),
+  list: () => client.get<ApiResponse<Contract[]>>('/contracts'),
+  get: (id: string) => client.get<ApiResponse<Contract>>(`/contracts/${id}`),
+  create: (data: Partial<Contract>) => client.post<ApiResponse<Contract>>('/contracts', data),
+  validate: (id: string) => client.post<ApiResponse<void>>(`/contracts/${id}/validate`),
   getPdfUrl: (id: string) => `${client.defaults.baseURL}/contracts/${id}/pdf`,
   downloadPdf: async (id: string, filename: string) => {
     const response = await client.get(`/contracts/${id}/pdf`, {
